@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,24 +7,23 @@ name = "uagent"
 dynamic = ["version"]
 description = "Generate random user agent strings across a wide range of browser and device categories."
 readme = "README.md"
-requires-python = ">=3.9"
-license = { text = "MIT" }
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE.txt"]
 authors = [{ name = "Rangertaha", email = "rangertaha@gmail.com" }]
 keywords = ["user", "agent", "random", "generator", "category", "useragent"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 dependencies = []
 
@@ -32,22 +31,43 @@ dependencies = []
 Homepage = "https://github.com/rangertaha/uagent"
 Repository = "https://github.com/rangertaha/uagent"
 Issues = "https://github.com/rangertaha/uagent/issues"
+Changelog = "https://github.com/rangertaha/uagent/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest>=9.1", "ruff>=0.15", "mypy>=1.14", "pytest-cov>=6.0"]
 
 [tool.hatch.version]
-path = "uagent/__init__.py"
+path = "src/uagent/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["uagent", "README.md", "LICENSE.txt"]
+include = ["src/uagent", "tests", "README.md", "CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["uagent"]
+packages = ["src/uagent"]
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Data module of verbatim user agent strings; lines cannot be shortened.
+"src/uagent/uastrings.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/uagent", "tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["uagent"]
-python_files = ["tests.py", "test_*.py"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["uagent"]
+
+[tool.coverage.report]
+show_missing = true
