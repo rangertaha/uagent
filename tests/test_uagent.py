@@ -31,13 +31,13 @@ class TestDefaultCategory:
         assert set(combined) == {ua for uas in UA.values() for ua in uas}
 
     def test_search_random(self, agent: UserAgent) -> None:
-        filtered = agent.search("Linux")
+        filtered: str = agent.search("Linux")
         assert isinstance(filtered, str)
         assert filtered in agent.all()
         assert "Linux" in filtered
 
     def test_search_list(self, agent: UserAgent) -> None:
-        filtered = agent.search("Linux", rand=False)
+        filtered: list[str] = agent.search("Linux", rand=False)
         assert isinstance(filtered, list)
         assert filtered
         for item in filtered:

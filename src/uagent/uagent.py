@@ -1,6 +1,7 @@
 """Random user agent string selection across categories."""
 
 import random
+from typing import Literal, overload
 
 from uagent import uastrings
 
@@ -60,6 +61,12 @@ class UserAgent:
         """Return a random user agent string from the selected category."""
         return random.choice(self._pool)
 
+    @overload
+    def search(self, query: str, rand: Literal[True] = ...) -> str: ...
+    @overload
+    def search(self, query: str, rand: Literal[False]) -> list[str]: ...
+    @overload
+    def search(self, query: str, rand: bool) -> str | list[str]: ...
     def search(self, query: str, rand: bool = True) -> str | list[str]:
         """Return user agent strings containing ``query``.
 
