@@ -15,6 +15,16 @@ dist/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 uagent-0.0.1/
 .idea/
 *.log
+docs/_build/
+htmlcov/
+coverage.xml
+coverage*.json
+
+# plans
+plans/
+PLAN.md
+*.plan.md
