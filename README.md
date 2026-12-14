@@ -1,34 +1,17 @@
 # uagent
 
-[![PyPI version](https://img.shields.io/pypi/v/uagent)](https://pypi.org/project/uagent/)
-[![Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/rangertaha/uagent)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.txt)
 [![CI](https://github.com/rangertaha/uagent/actions/workflows/ci.yml/badge.svg)](https://github.com/rangertaha/uagent/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/uagent/coverage.json)](https://github.com/rangertaha/uagent/actions/workflows/pages.yml)
+[![PyPI](https://img.shields.io/pypi/v/uagent)](https://pypi.org/project/uagent/)
+[![Python versions](https://img.shields.io/pypi/pyversions/uagent)](https://pypi.org/project/uagent/)
+[![Docs](https://img.shields.io/badge/docs-github%20pages-blue)](https://rangertaha.github.io/uagent/)
+[![License](https://img.shields.io/github/license/rangertaha/uagent)](LICENSE.txt)
 
-Generate random user agent strings across a wide range of browser and device
-categories. Pick a random user agent from all **10,899** bundled strings, from
-a single category, or search for agents matching a substring. Pure Python,
-zero runtime dependencies.
+Get a random user agent string, or pick one from a category: browsers, mobile,
+crawlers, libraries, link checkers and more. It bundles 10,844 user agents and
+has no runtime dependencies.
 
-## What
-
-`uagent` bundles curated user agent string lists in eleven categories:
-
-| Category        | Count |
-|-----------------|-------|
-| `browsers`      | 9420  |
-| `mobile`        | 508   |
-| `crawlers`      | 442   |
-| `email_clients` | 217   |
-| `libraries`     | 141   |
-| `others`        | 60    |
-| `link_checkers` | 34    |
-| `offline`       | 34    |
-| `validators`    | 17    |
-| `consoles`      | 13    |
-| `feed_readers`  | 13    |
-
-## Install
+## Installation
 
 ```bash
 pip install uagent
@@ -38,56 +21,85 @@ Requires Python 3.12 or newer.
 
 ## Usage
 
-Select a random user agent from all categories:
+Get a random user agent from all categories:
 
 ```python
 from uagent import UserAgent
 
 uas = UserAgent()
-
-# Returns a random user agent, selected from all categories
-ua = uas.random()
+uas.random()
 ```
 
-Restrict selection to a single category:
+Pass a category to pick from that category only:
 
 ```python
-# Initialize with the 'browsers' category
 uas = UserAgent("browsers")
-
-# Returns a random user agent from this category
-ua = uas.random()
+uas.random()
 ```
 
-Other methods:
+An unknown category raises `ValueError`.
+
+Count, list and search:
 
 ```python
 uas = UserAgent()
 
-uas.count()  # Number of user agents in the selected category
-uas.all()  # List of all user agents in the selected category
-uas.search("Linux")  # A random user agent containing 'Linux'
-uas.search("Linux", rand=False)  # All user agents containing 'Linux'
-uas.browsers  # Each category is also an attribute (list of strings)
+uas.count()  # number of user agents in the category
+uas.all()  # list of all user agents in the category
+uas.search("Linux")  # a random user agent containing 'Linux'
+uas.search("Linux", rand=False)  # all user agents containing 'Linux'
+uas.browsers  # each category is also an attribute (list of strings)
 ```
 
-`search()` with the default `rand=True` raises `IndexError` when nothing
-matches; with `rand=False` it returns an empty list.
+`search()` raises `IndexError` when nothing matches. With `rand=False` it
+returns an empty list.
+
+Use it with requests:
+
+```python
+import requests
+from uagent import UserAgent
+
+uas = UserAgent("browsers")
+requests.get("https://example.com", headers={"User-Agent": uas.random()})
+```
+
+## Categories
+
+| Category        | Count |
+|-----------------|-------|
+| `browsers`      | 9371  |
+| `mobile`        | 508   |
+| `crawlers`      | 438   |
+| `email_clients` | 217   |
+| `libraries`     | 140   |
+| `others`        | 60    |
+| `link_checkers` | 34    |
+| `offline`       | 33    |
+| `validators`    | 17    |
+| `consoles`      | 13    |
+| `feed_readers`  | 13    |
 
 ## Development
 
-The project uses [uv](https://docs.astral.sh/uv/) with a `src/` layout:
+The project uses [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync --extra dev              # Create .venv and install dev tools
-uv run pytest --cov=uagent       # Run the test suite with coverage
-uv run ruff check .              # Lint
-uv run ruff format .             # Format
-uv run mypy                      # Type check
-uv build                         # Build sdist and wheel
+uv sync --group dev
+uv run pytest --cov
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run --extra docs sphinx-build -W -b html docs docs/_build/html
+uv build
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## TODO
+
+* Add user agents for current browser versions. Most of the bundled strings
+  were added in 2014.
 
 ## License
 
