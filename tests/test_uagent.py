@@ -84,8 +84,8 @@ class TestSingleCategory:
             assert "Firefox" in ua
             assert ua in UA["browsers"]
 
-    def test_unknown_category_raises_key_error(self) -> None:
-        with pytest.raises(KeyError):
+    def test_unknown_category_raises_value_error(self) -> None:
+        with pytest.raises(ValueError, match="no_such_category"):
             UserAgent("no_such_category")
 
 

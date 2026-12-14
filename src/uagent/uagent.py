@@ -8,6 +8,9 @@ from uagent import uastrings
 class UserAgent:
     """Select user agent strings, optionally restricted to one category.
 
+    ``category`` is ``"all"`` (the default) or one of the keys of
+    ``uastrings.UA``. Any other value raises :class:`ValueError`.
+
     Each known category is also exposed as an instance attribute holding
     a copy of the user agent strings for that category, e.g.
     ``UserAgent().browsers``.
@@ -27,6 +30,11 @@ class UserAgent:
     validators: list[str]
 
     def __init__(self, category: str = "all") -> None:
+        if category != "all" and category not in uastrings.UA:
+            choices = ", ".join(sorted(uastrings.UA))
+            raise ValueError(
+                f"unknown category {category!r}, expected 'all' or one of: {choices}"
+            )
         self._cat = category
         self.UAs = {k: list(v) for k, v in uastrings.UA.items()}
         if category == "all":
