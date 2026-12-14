@@ -117,10 +117,11 @@ class TestIsolation:
 
 class TestPackageMetadata:
     def test_version(self) -> None:
+        from importlib.metadata import version
+
         import uagent
 
-        assert isinstance(uagent.__version__, str)
-        assert uagent.__version__
+        assert uagent.__version__ == version("uagent")
 
     def test_all_exports(self) -> None:
         import uagent

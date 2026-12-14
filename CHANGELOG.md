@@ -9,6 +9,36 @@ Entries before this file was introduced were reconstructed from git history.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+### Changed
+
+- `UserAgent()` raises `ValueError` for an unknown category. It used to accept
+  it and fail later with a `KeyError` from `all()`, `count()`, `random()` or
+  `search()`.
+- `random()`, `count()` and `search()` no longer rebuild the list of all user
+  agents on every call.
+- `search()` has typing overloads: it returns `str` by default and `list[str]`
+  with `rand=False`.
+- `cat` is read-only, since the list to pick from is built in `UserAgent()`.
+  Create a new `UserAgent` to switch categories.
+- The dev tools moved from the `dev` extra to a `dev` dependency group
+  (`uv sync --group dev`). Floors raised to current releases.
+
+### Fixed
+
+- 71 user agents had leading or trailing spaces, which made `requests` raise
+  `InvalidHeader`. They are stripped, and the 54 duplicates this left are removed,
+  along with one exact duplicate in `offline`. There are now 10,844 user agents.
+- Changing the list returned by `all()` or a category attribute changed the
+  bundled data for every other `UserAgent`.
+
+### Added
+
+- Docs at https://rangertaha.github.io/uagent/ (Sphinx with Furo), with a
+  `docs` extra.
+- CI runs pip-audit and a docs build, and tests on macOS and Windows.
+- CodeQL, Dependabot, SECURITY.md, CONTRIBUTING.md and issue templates.
 
 ## [0.2.0] - 2026-12-13
 ### Added
