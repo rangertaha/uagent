@@ -123,3 +123,16 @@ class TestPackageMetadata:
             for ua in category_uas:
                 assert isinstance(ua, str)
                 assert ua
+
+
+class TestCategoryData:
+    @pytest.mark.parametrize("category", CATEGORIES)
+    def test_valid_header_values(self, category: str) -> None:
+        # requests raises InvalidHeader on leading whitespace or CR/LF.
+        for ua in UA[category]:
+            assert ua == ua.strip(), repr(ua)
+            assert "\r" not in ua and "\n" not in ua, repr(ua)
+
+    @pytest.mark.parametrize("category", CATEGORIES)
+    def test_no_duplicates(self, category: str) -> None:
+        assert len(UA[category]) == len(set(UA[category]))
