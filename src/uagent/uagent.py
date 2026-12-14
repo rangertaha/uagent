@@ -9,7 +9,7 @@ class UserAgent:
     """Select user agent strings, optionally restricted to one category.
 
     Each known category is also exposed as an instance attribute holding
-    the full list of user agent strings for that category, e.g.
+    a copy of the user agent strings for that category, e.g.
     ``UserAgent().browsers``.
     """
 
@@ -27,34 +27,39 @@ class UserAgent:
     validators: list[str]
 
     def __init__(self, category: str = "all") -> None:
-        self.cat = category
-        self.UAs = uastrings.UA
+        self._cat = category
+        self.UAs = {k: list(v) for k, v in uastrings.UA.items()}
+        if category == "all":
+            self._pool = [ua for uas in self.UAs.values() for ua in uas]
+        else:
+            self._pool = list(self.UAs[category])
         self._methods()
+
+    @property
+    def cat(self) -> str:
+        """The selected category, or ``"all"``."""
+        return self._cat
 
     def all(self) -> list[str]:
         """Return every user agent string in the selected category."""
-        if self.cat == "all":
-            a: list[str] = []
-            for v in self.UAs.values():
-                a.extend(v)
-            return a
-        return self.UAs[self.cat]
+        return list(self._pool)
 
     def count(self) -> int:
         """Return the number of user agent strings in the selected category."""
-        return len(self.all())
+        return len(self._pool)
 
     def random(self) -> str:
         """Return a random user agent string from the selected category."""
-        return random.choice(self.all())
+        return random.choice(self._pool)
 
     def search(self, query: str, rand: bool = True) -> str | list[str]:
         """Return user agent strings containing ``query``.
 
-        With ``rand=True`` (the default) a single random match is returned;
-        with ``rand=False`` the full list of matches is returned.
+        With ``rand=True`` (the default) a single random match is returned,
+        and :class:`IndexError` is raised if nothing matches. With
+        ``rand=False`` the list of matches is returned, which may be empty.
         """
-        results = [ua for ua in self.all() if query in ua]
+        results = [ua for ua in self._pool if query in ua]
         if rand:
             return random.choice(results)
         return results

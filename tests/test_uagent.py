@@ -28,9 +28,7 @@ class TestDefaultCategory:
     def test_all_spans_every_category(self, agent: UserAgent) -> None:
         combined = agent.all()
         assert isinstance(combined, list)
-        for category_uas in UA.values():
-            for ua in category_uas:
-                assert ua in combined
+        assert set(combined) == {ua for uas in UA.values() for ua in uas}
 
     def test_search_random(self, agent: UserAgent) -> None:
         filtered = agent.search("Linux")
@@ -87,9 +85,34 @@ class TestSingleCategory:
             assert ua in UA["browsers"]
 
     def test_unknown_category_raises_key_error(self) -> None:
-        agent = UserAgent("no_such_category")
         with pytest.raises(KeyError):
-            agent.all()
+            UserAgent("no_such_category")
+
+
+class TestIsolation:
+    """Changing what one instance returns must not touch the bundled data."""
+
+    @pytest.mark.parametrize("category", ["all", "validators"])
+    def test_mutating_all_result(self, category: str) -> None:
+        before = UserAgent(category).count()
+        UserAgent(category).all().clear()
+        assert UserAgent(category).count() == before
+
+    def test_mutating_category_attribute(self) -> None:
+        UserAgent().validators.clear()
+        assert UserAgent().validators == UA["validators"]
+        assert UA["validators"]
+
+    def test_mutating_uas_dict(self) -> None:
+        UserAgent().UAs["validators"].clear()
+        assert UserAgent("validators").count() == len(UA["validators"])
+        assert UA["validators"]
+
+    def test_category_is_read_only(self) -> None:
+        agent = UserAgent("validators")
+        with pytest.raises(AttributeError):
+            agent.cat = "browsers"  # type: ignore[misc]
+        assert agent.cat == "validators"
 
 
 class TestPackageMetadata:
