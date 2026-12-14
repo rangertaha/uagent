@@ -28,3 +28,4 @@ coverage*.json
 plans/
 PLAN.md
 *.plan.md
+requirements-audit.txt
