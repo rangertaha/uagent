@@ -64,11 +64,11 @@ Other methods:
 ```python
 uas = UserAgent()
 
-uas.count()                      # Number of user agents in the selected category
-uas.all()                        # List of all user agents in the selected category
-uas.search("Linux")              # A random user agent containing 'Linux'
+uas.count()  # Number of user agents in the selected category
+uas.all()  # List of all user agents in the selected category
+uas.search("Linux")  # A random user agent containing 'Linux'
 uas.search("Linux", rand=False)  # All user agents containing 'Linux'
-uas.browsers                     # Each category is also an attribute (list of strings)
+uas.browsers  # Each category is also an attribute (list of strings)
 ```
 
 `search()` with the default `rand=True` raises `IndexError` when nothing
