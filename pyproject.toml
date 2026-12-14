@@ -29,6 +29,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/rangertaha/uagent"
+Documentation = "https://rangertaha.github.io/uagent/"
 Repository = "https://github.com/rangertaha/uagent"
 Issues = "https://github.com/rangertaha/uagent/issues"
 Changelog = "https://github.com/rangertaha/uagent/blob/master/CHANGELOG.md"
