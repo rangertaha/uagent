@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.33"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,7 +34,16 @@ Issues = "https://github.com/rangertaha/uagent/issues"
 Changelog = "https://github.com/rangertaha/uagent/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
-dev = ["pytest>=9.1", "ruff>=0.15", "mypy>=1.14", "pytest-cov>=6.0"]
+docs = ["sphinx>=9.1", "furo>=2025.12.19", "myst-parser>=5.2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17.7",
+    "mypy>=2.4",
+    "pip-audit>=2.10",
+]
 
 [tool.hatch.version]
 path = "src/uagent/__init__.py"
@@ -65,9 +74,12 @@ files = ["src/uagent", "tests"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+addopts = ["--strict-markers", "--strict-config"]
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 source = ["uagent"]
 
 [tool.coverage.report]
 show_missing = true
+fail_under = 80
