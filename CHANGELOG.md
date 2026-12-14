@@ -9,6 +9,8 @@ Entries before this file was introduced were reconstructed from git history.
 
 ## [Unreleased]
 
+
+## [0.2.0] - 2026-12-13
 ### Added
 
 - This changelog.
